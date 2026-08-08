@@ -1,0 +1,8 @@
+{
+  "name": "MATRIX AI: Engineering Materials Intelligence & Decision Support Platform",
+  "description": "Version 1.5A.3, Engineering Crystal Viewer Edition. An intelligent aerospace and defense-grade materials selection and reasoning platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

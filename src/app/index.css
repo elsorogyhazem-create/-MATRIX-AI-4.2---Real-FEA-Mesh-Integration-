@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+@import "tailwindcss";
+@import "./devCopyMode.css";
+@import "./globalPrintPdf.css";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  
+  --color-brand-cyan: #1565C0;
+  --color-brand-blue: #1976D2;
+  --color-brand-amber: #F9A825;
+  --color-brand-green: #2E7D32;
+  
+  --color-eng-bg: #F5F7FA;
+  --color-eng-nav: #ECEFF1;
+  --color-eng-card: #ffffff;
+  --color-eng-primary: #1565C0;
+  --color-eng-secondary: #1976D2;
+  --color-eng-border: #D0D7DE;
+  --color-eng-text-primary: #0F172A;
+  --color-eng-text-body: #000000;
+  --color-eng-success: #2E7D32;
+  --color-eng-warning: #F9A825;
+  --color-eng-error: #C62828;
+
+  /* ---------------------------------------------------------------------
+   * Professional Engineering Redesign — Global Visual Identity
+   * Introduced per an explicit UI/UX redesign directive: replace the
+   * light-gray dominant look with a premium, high-contrast engineering
+   * interface (dark blue primary text/headings, dark golden-yellow
+   * primary actions, warm off-white background — never pale/washed-out).
+   * These are the tokens that back the global shell (App.tsx, Navigation,
+   * Landing) and the shared design-system primitives updated alongside
+   * this change. Existing `--color-eng-*` tokens above are UNCHANGED and
+   * still in active use by every already-shipped screen — this new set
+   * is additive, applied first to the global chrome and design-system
+   * primitives, with the remaining per-page visual pass tracked as
+   * explicit follow-up work (see docs/UI_REDESIGN_PROGRESS.md).
+   * --------------------------------------------------------------------- */
+  --color-redesign-bg: #FAF8F3;              /* warm off-white, not gray */
+  --color-redesign-bg-alt: #F4F1E9;          /* slightly deeper off-white for section separation */
+  --color-redesign-surface: #FFFFFF;         /* card/panel surface */
+  --color-redesign-primary: #0B2D5C;         /* dark blue — headings, primary text */
+  --color-redesign-primary-hover: #0A2450;
+  --color-redesign-text-secondary: #4A5568;  /* medium-dark neutral, still high-contrast */
+  --color-redesign-border: #E3DFD3;          /* warm neutral border, harmonizes with off-white */
+  --color-redesign-action: #C9992A;          /* dark golden yellow — primary buttons */
+  --color-redesign-action-hover: #B3841E;
+  --color-redesign-action-text: #0B2D5C;     /* dark blue text on golden-yellow buttons */
+  --color-redesign-success: #2E7D32;
+  --color-redesign-warning: #C9992A;
+  --color-redesign-error: #C62828;
+
+  /* ---------------------------------------------------------------------
+   * Extended Enterprise Design Tokens
+   * Added in Sprint 1 / Task 2 (Design System Foundation).
+   * These formalize color values already in active use across the
+   * platform's components (identified via repository-wide audit) so they
+   * have a single named source of truth. No component has been modified
+   * to consume these tokens yet — that adoption is intentionally deferred
+   * to a future, separately-validated task to avoid any visual regression
+   * risk in this migration step. Values are unchanged from current usage.
+   * --------------------------------------------------------------------- */
+  --color-eng-navy: #0F4C81;
+  --color-eng-slate: #4A5568;
+  --color-eng-slate-deep: #243B53;
+  --color-eng-emerald: #10B981;
+  --color-eng-emerald-light: #34D399;
+  --color-eng-mint: #A7F3D0;
+  --color-eng-sky: #38BDF8;
+  --color-eng-sky-deep: #0284C7;
+  --color-eng-cyan-glow: #00e1f0;
+  --color-eng-cyan-bright: #00D2FF;
+  --color-eng-blue-deep: #0D47A1;
+  --color-eng-blue-mid: #1E5FBF;
+  --color-eng-slate-100: #CBD5E1;
+  --color-eng-slate-900: #1E293B;
+  --color-eng-bg-alt: #F8FAFC;
+  --color-eng-amber-alt: #F59E0B;
+
+  /* Spacing scale (documenting the spacing rhythm already in common use) */
+  --eng-space-xs: 0.25rem;
+  --eng-space-sm: 0.5rem;
+  --eng-space-md: 1rem;
+  --eng-space-lg: 1.5rem;
+  --eng-space-xl: 2rem;
+  --eng-space-2xl: 3rem;
+
+  /* Radius scale (matches existing rounded-* utility usage patterns) */
+  --eng-radius-sm: 0.25rem;
+  --eng-radius-md: 0.5rem;
+  --eng-radius-lg: 0.75rem;
+  --eng-radius-xl: 1rem;
+}
+
+/* Custom scrollbar to look like professional CAD/Engineering apps */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ECEFF1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D0D7DE;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1565C0;
+}
+
+/* Custom Grid backgrounds for scientific interface */
+.bg-grid-pattern {
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, rgba(21, 101, 192, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 101, 192, 0.05) 1px, transparent 1px);
+}
+
+.bg-dot-pattern {
+  background-size: 15px 15px;
+  background-image: radial-gradient(circle, rgba(21, 101, 192, 0.08) 1px, transparent 1px);
+}
+
+/* Phase 10: Glass Engineering Panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(208, 215, 222, 0.85);
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(21, 101, 192, 0.4);
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(21, 101, 192, 0.08);
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* Phase 8: Professional Hover Cards */
+.eng-card-hover {
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eng-card-hover:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow: 0 10px 25px -5px rgba(21, 101, 192, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+  border-color: rgba(21, 101, 192, 0.5);
+}
+
+/* Enterprise Glow Utility */
+.eng-glow {
+  box-shadow: 0 0 15px rgba(21, 101, 192, 0.25);
+}
+
+/* Keyframe for traveling pulse across workflow */
+@keyframes pulse-travel {
+  0% {
+    left: 0%;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0.2;
+  }
+}
+
+.animate-pulse-travel {
+  animation: pulse-travel 12s linear infinite;
+}
+
+
+

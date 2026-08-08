@@ -1,0 +1,56 @@
+# MATRIX AI Enterprise Platform — Continuous Integration Quality Gate
+#
+# Sprint 2 / Task 3 (V4.4) deliverable.
+#
+# PURPOSE: this workflow is the platform's first automated quality gate.
+# It runs the same three checks that have been performed manually after
+# every task in this migration (type-check, production build, test suite)
+# so that they happen automatically on every push/PR instead of relying on
+# a person to remember to run them.
+#
+# SCOPE, DELIBERATELY KEPT SMALL: a single job, a single Node version, no
+# build matrix, no deployment step, no caching beyond what actions/setup-node
+# provides out of the box. This project is not yet at a size or team scale
+# that justifies a more elaborate pipeline (multi-OS matrices, parallel
+# sharding, etc.) — this workflow is meant to grow with the project, not
+# to anticipate scale it doesn't have yet. If/when that changes, extend
+# this file rather than starting a new one.
+name: Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-gate:
+    name: Type Check, Build, and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Matches the Node version this project has been developed and
+          # validated against throughout this migration.
+          node-version: "22"
+          # Built-in dependency caching keyed off package-lock.json — this
+          # project uses npm (see package-lock.json), not bun, even though
+          # a bun.lock file is also present in the repository.
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript validation
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build
+
+      - name: Run test suite (smoke, materials regression, contract validation)
+        run: npm test

@@ -1,0 +1,137 @@
+/*
+ * ============================================================================
+ * MATRIX AI V2.0 ENTERPRISE — DEVELOPMENT COPY MODE UTILITY
+ * ----------------------------------------------------------------------------
+ * Temporary developer utility for mouse text selection and Ctrl+C copying.
+ * Isolated implementation for complete removal prior to Final Committee Release.
+ * ============================================================================
+ */
+
+/* Enable standard text selection on all textual content across all modules */
+body,
+#root,
+div,
+p,
+span,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+ul,
+ol,
+td,
+th,
+tr,
+table,
+label,
+summary,
+dt,
+dd,
+blockquote,
+pre,
+code,
+article,
+section,
+header,
+footer,
+aside,
+main,
+text,
+tspan {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+/* Custom selection highlight matching MATRIX AI Enterprise brand blue */
+::selection {
+  background-color: rgba(21, 101, 192, 0.25) !important;
+  color: #1565C0 !important;
+}
+
+/* ----------------------------------------------------------------------------
+   DO NOT ALLOW SELECTION ON NON-TEXTUAL / INTERACTIVE CONTROLS:
+   - Buttons & Clickable Controls
+   - Icons & SVGs
+   - Navigation Bar & Header Controls
+   - Input Controls & Textareas
+   - Resizable Panels & Splitters
+   - Canvas & 3D Viewers
+   - Charts & Recharts Diagrams
+   - Interactive Graphics & Visualizers
+   ---------------------------------------------------------------------------- */
+
+/* Buttons, Input Controls & Navigation Controls */
+button,
+button *,
+input,
+select,
+textarea,
+nav,
+nav *,
+.nav-control,
+[role="button"],
+[role="tab"],
+[role="tablist"],
+[role="menu"],
+[role="menuitem"],
+[role="slider"],
+[role="scrollbar"] {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Icons & Vector Graphics */
+svg,
+svg *,
+.lucide,
+.lucide * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Canvas, 3D Viewers & WebGL Scenes */
+canvas,
+canvas *,
+.canvas-container,
+.webgl-container,
+.threejs-container,
+.cad-viewport,
+.crystal-viewer {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Recharts & Data Visualization Surfaces */
+.recharts-wrapper,
+.recharts-surface,
+.recharts-layer,
+.recharts-legend-wrapper,
+.recharts-tooltip-wrapper,
+.recharts-cartesian-axis {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Resizable Panels & Drag Handles */
+[data-panel-group],
+[data-panel-resize-handle],
+.resize-handle,
+.drag-handle {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}

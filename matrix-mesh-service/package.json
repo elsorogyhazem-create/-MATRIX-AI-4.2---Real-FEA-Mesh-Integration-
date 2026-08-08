@@ -1,0 +1,14 @@
+{
+  "name": "matrix-ai-mesh-service",
+  "private": true,
+  "version": "0.1.0-poc",
+  "type": "module",
+  "description": "Isolated Proof-of-Concept mesh service - NOT connected to the main MATRIX AI app.",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^2.2.0"
+  }
+}
